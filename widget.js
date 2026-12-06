@@ -103,6 +103,11 @@ class MytharaWidget {
         try {
             speechSynthesis.onvoiceschanged = () => {
                 this.voicesLoaded = true;
+                // Voices often load after the chat opens. If none was
+                // available at open time, pick one now so she can talk.
+                if (this.voiceChosen && !this.selectedVoice) {
+                    this.autoSelectVoice();
+                }
             };
         } catch (error) {
             console.error('Failed to load voices:', error);
@@ -248,6 +253,7 @@ class MytharaWidget {
         
         // Extract first name from voice name (e.g., "Microsoft Zira Desktop" -> "Zira")
         if (voiceName.includes('Zira')) return 'Zira';
+        if (voiceName.includes('Jasmine')) return 'Jasmine';
         if (voiceName.includes('Samantha')) return 'Samantha';
         if (voiceName.includes('Karen')) return 'Karen';
         if (voiceName.includes('David')) return 'David';
@@ -313,13 +319,25 @@ class MytharaWidget {
             voicePool = voices.filter(v => v.lang.startsWith('en'));
         }
         
-        // Randomly select from the language-matched pool
+        // Deterministic pick: the same device gets the same voice, and
+        // therefore the same guide name, on every visit. The old code
+        // rolled Math.random() here, so she introduced herself under a
+        // different name from one open to the next.
         if (voicePool.length > 0) {
-            this.selectedVoice = voicePool[Math.floor(Math.random() * voicePool.length)];
+            const preferred = ['Google US English', 'Samantha', 'Zira', 'Jasmine', 'Karen', 'Susan', 'Victoria', 'Daniel', 'David', 'Mark', 'James'];
+            let chosen = null;
+            for (const name of preferred) {
+                chosen = voicePool.find(v => v.name.includes(name));
+                if (chosen) break;
+            }
+            if (!chosen) {
+                chosen = [...voicePool].sort((a, b) => a.name.localeCompare(b.name))[0];
+            }
+            this.selectedVoice = chosen;
             console.log('Selected voice:', this.selectedVoice.name, '(' + this.selectedVoice.lang + ')');
         } else {
             this.selectedVoice = null;
-            console.log('No voices available for', userLang, '- text only mode');
+            console.log('No voices available for', userLang, '- default voice will be used');
         }
     }
     
@@ -609,9 +627,6 @@ class MytharaWidget {
             // after the first long chunk, and a fixed character cap cut
             // answers off mid-sentence. Follow-up messages join the same
             // queue and wait their turn instead of jumping in.
-            if (this.selectedVoice === null && this.voiceChosen) {
-                return; // User chose "Text only"
-            }
             const pieces = spokenText.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [spokenText];
             let current = '';
             for (const piece of pieces) {
