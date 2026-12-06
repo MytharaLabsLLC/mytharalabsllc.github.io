@@ -34,6 +34,8 @@ class MytharaWidget {
         
         // Speech recognition
         this.recognition = null;
+        this.speechQueue = [];
+        this.speechActive = false;
         this.voicesLoaded = false;
         this.selectedVoice = null;
         this.voiceChosen = false;
@@ -600,40 +602,56 @@ class MytharaWidget {
                 .replace(/[^\w\s.,!?']/g, '');
 
             
-            // Speak the full answer: split it into sentence-sized chunks and
-            // queue them, so long answers are spoken to the end instead of
-            // being cut off at a fixed character limit.
+            // Speak the full answer: split it into sentence-sized chunks
+            // and queue them through a chained player (one utterance at a
+            // time, each starting when the previous one ends). Queueing
+            // everything into speechSynthesis at once stalls on Android
+            // after the first long chunk, and a fixed character cap cut
+            // answers off mid-sentence. Follow-up messages join the same
+            // queue and wait their turn instead of jumping in.
             if (this.selectedVoice === null && this.voiceChosen) {
                 return; // User chose "Text only"
             }
             const pieces = spokenText.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [spokenText];
-            const queue = [];
             let current = '';
             for (const piece of pieces) {
-                if (current && (current + piece).length > 240) { queue.push(current.trim()); current = piece; }
+                if (current && (current + piece).length > 180) { this.speechQueue.push(current.trim()); current = piece; }
                 else { current += piece; }
             }
-            if (current.trim()) queue.push(current.trim());
-            for (const chunk of queue) {
-                if (!chunk) continue;
-                const utterance = new SpeechSynthesisUtterance(chunk);
-                if (this.selectedVoice) {
-                    utterance.voice = this.selectedVoice;
-                }
-                utterance.rate = 0.95;
-                utterance.pitch = 1.0;
-                utterance.volume = 0.8;
-                utterance.onerror = (event) => {
-                    console.error('Speech synthesis error:', event.error);
-                };
-                speechSynthesis.speak(utterance);
-            }
+            if (current.trim()) this.speechQueue.push(current.trim());
+            this.playSpeechQueue();
         } catch (error) {
             console.error('Failed to speak message:', error);
         }
     }
-    
+
+    playSpeechQueue() {
+        if (this.speechActive) return;
+        const chunk = this.speechQueue.shift();
+        if (!chunk) return;
+        this.speechActive = true;
+        const utterance = new SpeechSynthesisUtterance(chunk);
+        if (this.selectedVoice) {
+            utterance.voice = this.selectedVoice;
+        }
+        utterance.rate = 0.95;
+        utterance.pitch = 1.0;
+        utterance.volume = 0.8;
+        const next = () => {
+            this.speechActive = false;
+            this.playSpeechQueue();
+        };
+        utterance.onend = next;
+        utterance.onerror = (event) => {
+            console.error('Speech synthesis error:', event.error);
+            next();
+        };
+        speechSynthesis.speak(utterance);
+    }
+
     stopSpeech() {
+        this.speechQueue = [];
+        this.speechActive = false;
         if ('speechSynthesis' in window) {
             try {
                 speechSynthesis.cancel();
