@@ -436,9 +436,14 @@ class MytharaWidget {
             return "No indemnification is currently offered on any product. The license terms are the ones accepted at checkout, and fees are non-refundable except as stated in Sections 7.2 and 11.4 of those terms. For anything specific, email info@mytharalabs.com.";
         }
 
+        // POS objection: "why do I need this if my POS checks it"
+        if (lowerInput.includes('point of sale') || lowerInput.includes('dutchie') || lowerInput.includes('flowhub') || lowerInput.includes('blaze') || lowerInput.includes('cova') || lowerInput.includes('my pos') || lowerInput.includes('the pos') || lowerInput.includes('register') || lowerInput.includes('already check') || lowerInput.includes('built in') || lowerInput.includes('built-in')) {
+            return "Fair question. Your POS does check limits and ID, inside its own store. Three things it does not do. Its check runs only against its own database, so it cannot see what a customer bought at your second location an hour ago. Its warnings can be overridden at the counter, and the only record of that override lives in the same system that allowed it. And its logs belong to the vendor, in the vendor's format. SoulCradle is an independent second judgment across all your stores, and the sealed record is yours: tamper evident, kept in your building, built to be handed to an inspector.";
+        }
+
         // ROI / Business case
-        if (lowerInput.includes('roi') || lowerInput.includes('return') || lowerInput.includes('save') || lowerInput.includes('business case') || lowerInput.includes('worth')) {
-            return "The case for SoulCradle is the record: every agent action judged before it runs, blocked when it should be, and provable afterward from a sealed ledger your own team holds. We do not publish an ROI calculator or promise savings figures. The honest way to judge it is the 90-day pilot on your own agent actions, $5,000 self-guided, credited in full toward the first annual license if you convert.";
+        if (lowerInput.includes('roi') || lowerInput.includes('return') || lowerInput.includes('save') || lowerInput.includes('business case') || lowerInput.includes('worth') || lowerInput.includes('value') || lowerInput.includes('justify') || lowerInput.includes('expensive') || lowerInput.includes('why do i need')) {
+            return "Here is the buyer's math. A dispensary license is commonly a six or seven figure asset, and it is the whole business. One enforcement defense typically runs $10,000 to $50,000 in legal costs before any fine, and a suspended store loses every closed day of revenue for good. The human version of this checking, a compliance manager, costs roughly $60,000 to $90,000 a year and covers one location at a time. SoulCradle Commercial is $24,000 a year, about $2,000 a month, across every store you connect. The Pilot proves it first: $5,000, 90 days, one store, credited in full toward the license if you convert.";
         }
 
         // How it works / Technical
