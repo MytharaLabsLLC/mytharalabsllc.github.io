@@ -413,12 +413,12 @@ class MytharaWidget {
         // Pilot (also catches the "Self-Guided pilot" quick reply, which
         // previously matched no bucket and fell through to "not sure")
         if (lowerInput.includes('pilot')) {
-            return "The Self-Guided Pilot is the entry point: 90 days of SoulCradle judging your own agent actions before they run, $5,000 one time, and the fee is credited in full toward the first annual license if you convert. Delivery begins within 5 business days of the fee, support is by email, and the sealed record stays in your building. The Buy button is in the Products section of this page, or email info@mytharalabs.com with questions first.";
+            return "The Self-Guided Pilot is the entry point: 90 days of SoulCradle judging your own agent actions before they run, $5,000 one time, and the fee is credited in full toward the first annual license if you convert. The license year starts the day the pilot ends, so conversion gives you a full 12 months, the pilot does not eat into it. Delivery begins within 5 business days of the fee, support is by email, and the sealed record stays in your building. The Buy button is in the Products section of this page, or email info@mytharalabs.com with questions first.";
         }
 
         // Pricing / Cost
         if (lowerInput.includes('pricing') || lowerInput.includes('cost') || lowerInput.includes('price') || lowerInput.includes('how much')) {
-            return "SoulCradle starts with a 90-day pilot at $5,000, self-guided, and the pilot fee is credited in full toward the first annual license if you convert. After that, Commercial licensing is $24,000 per year and Enterprise starts at $75,000 per year. The five bots are one-time prices from $750 to $3,500. The Witness Gate is free and open source. Which would you like to hear more about?";
+            return "SoulCradle starts with a 90-day pilot at $5,000, self-guided, and the pilot fee is credited in full toward the first annual license if you convert, with the license year starting the day the pilot ends, a full 12 months. After that, Commercial licensing is $24,000 per year and Enterprise starts at $75,000 per year. The five bots are one-time prices from $750 to $3,500. The Witness Gate is free and open source. Which would you like to hear more about?";
         }
 
         // Frameworks / Compliance
