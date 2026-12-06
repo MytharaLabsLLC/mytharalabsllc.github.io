@@ -599,7 +599,8 @@ class MytharaWidget {
                 .replace(/<[^>]*>/g, '') // Remove HTML tags
                 .replace(/\*\*/g, '') // Remove markdown bold
                 .replace(/24\/7/g, '24 7') // Say "24 7" instead of "24/7"
-                .replace(/\$/g, 'dollar ') // Say "dollar" instead of symbol
+                .replace(/\$(\d[\d,]*(?:\.\d+)?)/g, (m, amt) => amt.replace(/\.00$/, '') + ' dollars') // "$5,000" speaks as "5,000 dollars", not "dollar 5,000"
+                .replace(/\$/g, ' dollars') // Any bare $ left over
                 .replace(/€/g, 'euro ') // Say "euro" instead of symbol
                 .replace(/£/g, 'pound ') // Say "pound" instead of symbol
                 .replace(/(\d+)x/gi, '$1 times') // Say "14 times" instead of "14x"
