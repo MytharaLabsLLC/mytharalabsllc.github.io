@@ -390,6 +390,12 @@ class MytharaWidget {
             return "Mythara Labs LLC is a Denver software company built around one governance core: SoulCradle. SoulCradle checks every action an AI agent proposes before it runs, against compliance rules with a benevolence engine woven through them, and seals every judgment in a tamper-evident record that stays in your own environment. Regulated teams license SoulCradle itself. Our other products, a training simulation, readiness assessments, and a shelf of working bots, are built on the same core. Want the pricing, or the free Witness Gate first?";
         }
 
+        // Pilot (also catches the "Self-Guided pilot" quick reply, which
+        // previously matched no bucket and fell through to "not sure")
+        if (lowerInput.includes('pilot')) {
+            return "The Self-Guided Pilot is the entry point: 90 days of SoulCradle judging your own agent actions before they run, $5,000 one time, and the fee is credited in full toward the first annual license if you convert. Delivery begins within 5 business days of the fee, support is by email, and the sealed record stays in your building. The Buy button is in the Products section of this page, or email info@mytharalabs.com with questions first.";
+        }
+
         // Pricing / Cost
         if (lowerInput.includes('pricing') || lowerInput.includes('cost') || lowerInput.includes('price') || lowerInput.includes('how much')) {
             return "SoulCradle starts with a 90-day pilot at $5,000, self-guided, and the pilot fee is credited in full toward the first annual license if you convert. After that, Commercial licensing is $24,000 per year and Enterprise starts at $75,000 per year. The five bots are one-time prices from $750 to $3,500. The Witness Gate is free and open source. Which would you like to hear more about?";
