@@ -6,7 +6,7 @@
  * A client-side guide for mytharalabs.com. Every answer in the script
  * below states only what the company page itself states: the SoulCradle
  * pilots and licenses, the bots and their prices, the free Witness Gate,
- * and email support answered within 5 business days.
+ * and email support with tiered first-response terms.
  */
 
 class MytharaWidget {
@@ -144,7 +144,7 @@ class MytharaWidget {
             // Disable input initially
             this.chatInput.disabled = true;
             this.chatSend.disabled = true;
-            this.chatInput.placeholder = 'Please acknowledge TPMO terms to chat...';
+            this.chatInput.placeholder = 'Please check the box below to start chatting...';
             
             this.tpmoCheckbox.addEventListener('change', () => {
                 if (this.tpmoCheckbox.checked) {
@@ -155,7 +155,7 @@ class MytharaWidget {
                 } else {
                     this.chatInput.disabled = true;
                     this.chatSend.disabled = true;
-                    this.chatInput.placeholder = 'Please acknowledge TPMO terms to chat...';
+                    this.chatInput.placeholder = 'Please check the box below to start chatting...';
                 }
             });
         }
@@ -414,7 +414,7 @@ class MytharaWidget {
 
         // Pricing / Cost
         if (lowerInput.includes('pricing') || lowerInput.includes('cost') || lowerInput.includes('price') || lowerInput.includes('how much')) {
-            return "SoulCradle starts with a 90-day pilot at $5,000, self-guided, and the pilot fee is credited in full toward the first annual license if you convert. After that, Commercial licensing is $24,000 per year and Enterprise starts at $75,000 per year. The bots are one-time prices from $750 to $3,500, or $14,900 for the full suite of fifteen. The Witness Gate is free and open source. Which would you like to hear more about?";
+            return "SoulCradle starts with a 90-day pilot at $5,000, self-guided, and the pilot fee is credited in full toward the first annual license if you convert. After that, Commercial licensing is $24,000 per year and Enterprise starts at $75,000 per year. The five bots are one-time prices from $750 to $3,500. The Witness Gate is free and open source. Which would you like to hear more about?";
         }
 
         // Frameworks / Compliance
@@ -459,7 +459,7 @@ class MytharaWidget {
 
         // Support
         if (lowerInput.includes('support') || lowerInput.includes('help') || lowerInput.includes('assistance')) {
-            return "Support is by email at info@mytharalabs.com, answered within 5 business days. That is the support term on the pilots, the licenses, and the bots alike.";
+            return "Support is by email at info@mytharalabs.com. First response: 5 business days on the Pilot and the bots, 2 business days on Commercial licensing, 1 business day on Enterprise.";
         }
 
         // Data privacy
@@ -474,17 +474,17 @@ class MytharaWidget {
 
         // Proof / Case studies
         if (lowerInput.includes('proof') || lowerInput.includes('case study') || lowerInput.includes('customer') || lowerInput.includes('reference') || lowerInput.includes('news')) {
-            return "The proof is public. Mythara News runs this same system in the open every night: the witnesses judge the day's stories and the print and radio editions are published free for anyone to check against the record. The Witness Gate code and its 47 passing tests are on GitHub. We do not name customers publicly.";
+            return "The proof is public. Mythara News runs this same system in the open every night: the witnesses judge the day's stories and the print and radio editions are published free for anyone to check against the record. The Witness Gate code is on GitHub: the current release, 2026.8, passes 215 tests, the red team evaluation 12 of 12, and the live test bench 12 of 12 scenarios. We do not name customers publicly.";
         }
 
         // Bots
         if (lowerInput.includes('bot') || lowerInput.includes('suite') || lowerInput.includes('buy')) {
-            return "The bots are working products that run locally on your own machine, each with its own local database, tested end to end before listing. Prices run from $750 for QuickFix and the VoIP call tracker, through the VP and suite bots at $1,500, SERE Legacy and A.M.I.R. and the Legal Team Suite at $2,500, and SERE Desktop at $3,500. All fifteen together are $14,900, against $24,350 bought separately. Delivery is automatic after checkout. The full shelf is in the Bots section of this page.";
+            return "The bots are working products that run locally on your own machine, each with its own local database, tested end to end before listing. There are five: QuickFix at $750, A.D.A.P.T. at $1,500, SERE Legacy and A.M.I.R. at $2,500, and SERE Desktop at $3,500, each a one-time price. Delivery is automatic after checkout. The full shelf is in the Bots section of this page.";
         }
 
         // Witness Gate
         if (lowerInput.includes('witness') || lowerInput.includes('gate') || lowerInput.includes('free') || lowerInput.includes('open source')) {
-            return "The Witness Gate is the free, open-source piece: the same eight-witness judgment gate SoulCradle runs, in stdlib-only Python under Apache-2.0, with 47 passing tests. Code: github.com/MytharaLabsLLC/witness-gate. Run the gate before you ever talk to us.";
+            return "The Witness Gate is the free, open-source piece: the same eight-witness judgment gate SoulCradle runs, in stdlib-only Python under Apache-2.0, with 215 passing tests in the current release, 2026.8. Code: github.com/MytharaLabsLLC/witness-gate. Run the gate before you ever talk to us.";
         }
 
         // Startup / small teams
@@ -525,7 +525,7 @@ class MytharaWidget {
 
         // Question fallback
         if (lowerInput.includes('?')) {
-            return "That one deserves a proper answer from a person. Email info@mytharalabs.com and we will answer within 5 business days. Meanwhile, I can help with pricing, the bots, the Witness Gate, or how SoulCradle works.";
+            return "Here is the short version from this page: SoulCradle judges every proposed agent action before it runs and seals the judgment in a record that stays in your building. It starts with a 90-day pilot at $5,000, credited in full toward the first annual license on conversion, and the Witness Gate version of the gate is free and open source. For anything more specific, email info@mytharalabs.com and a person will answer. You can also ask me about pricing, the bots, the frameworks, or how the sealed record works.";
         }
 
         // Final fallback
@@ -536,7 +536,7 @@ class MytharaWidget {
         const lower = userInput.toLowerCase();
         
         // If they asked about governance, suggest pricing
-        if (lower.includes('governance') || lower.includes('what is') && this.conversationStage < 3) {
+        if (lower.includes('governance') || lower.includes('what is')) {
             this.showTypingIndicator();
             setTimeout(() => {
                 this.hideTypingIndicator();
@@ -546,7 +546,7 @@ class MytharaWidget {
         }
         
         // If they asked about pricing, push to action
-        else if ((lower.includes('pricing') || lower.includes('cost')) && this.conversationStage < 3) {
+        else if (lower.includes('pricing') || lower.includes('cost')) {
             this.showTypingIndicator();
             setTimeout(() => {
                 this.hideTypingIndicator();
@@ -556,7 +556,7 @@ class MytharaWidget {
         }
         
         // If they asked about frameworks, push to ROI
-        else if (lower.includes('framework') && this.conversationStage < 3) {
+        else if (lower.includes('framework')) {
             this.showTypingIndicator();
             setTimeout(() => {
                 this.hideTypingIndicator();
@@ -613,30 +613,37 @@ class MytharaWidget {
                 .replace(/ - /g, ' to ') // Say "to" instead of dash with spaces
                 .replace(/-/g, ' ') // Remove remaining dashes (like tic-tac-toe)
                 .replace(/\.\.\./g, ', ')
-                .replace(/[^\w\s.,!?']/g, '') // Remove other special characters
-                .substring(0, 300); // Limit length
+                .replace(/[^\w\s.,!?']/g, '');
+
             
-            const utterance = new SpeechSynthesisUtterance(spokenText);
-            
-            // Use user-selected voice or skip if they chose text only
+            // Speak the full answer: split it into sentence-sized chunks and
+            // queue them, so long answers are spoken to the end instead of
+            // being cut off at a fixed character limit.
             if (this.selectedVoice === null && this.voiceChosen) {
                 return; // User chose "Text only"
             }
-            
-            if (this.selectedVoice) {
-                utterance.voice = this.selectedVoice;
-                console.log('Using voice:', this.selectedVoice.name);
+            const pieces = spokenText.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [spokenText];
+            const queue = [];
+            let current = '';
+            for (const piece of pieces) {
+                if (current && (current + piece).length > 240) { queue.push(current.trim()); current = piece; }
+                else { current += piece; }
             }
-            
-            utterance.rate = 0.95;
-            utterance.pitch = 1.0;
-            utterance.volume = 0.8;
-            
-            utterance.onerror = (event) => {
-                console.error('Speech synthesis error:', event.error);
-            };
-            
-            speechSynthesis.speak(utterance);
+            if (current.trim()) queue.push(current.trim());
+            for (const chunk of queue) {
+                if (!chunk) continue;
+                const utterance = new SpeechSynthesisUtterance(chunk);
+                if (this.selectedVoice) {
+                    utterance.voice = this.selectedVoice;
+                }
+                utterance.rate = 0.95;
+                utterance.pitch = 1.0;
+                utterance.volume = 0.8;
+                utterance.onerror = (event) => {
+                    console.error('Speech synthesis error:', event.error);
+                };
+                speechSynthesis.speak(utterance);
+            }
         } catch (error) {
             console.error('Failed to speak message:', error);
         }
