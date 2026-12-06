@@ -21,7 +21,6 @@ class MytharaWidget {
         this.voiceBtn = document.getElementById('voice-btn');
         this.quickRepliesContainer = document.getElementById('quick-replies');
         this.progressTracker = document.getElementById('progress-tracker');
-        this.tpmoCheckbox = document.getElementById('tpmo-checkbox');
         
         // State
         this.conversationStage = 0;
@@ -136,27 +135,6 @@ class MytharaWidget {
         if (this.voiceBtn) {
             this.voiceBtn.addEventListener('click', () => {
                 this.handleVoiceInput();
-            });
-        }
-        
-        // TPMO checkbox - enable/disable input
-        if (this.tpmoCheckbox) {
-            // Disable input initially
-            this.chatInput.disabled = true;
-            this.chatSend.disabled = true;
-            this.chatInput.placeholder = 'Please check the box below to start chatting...';
-            
-            this.tpmoCheckbox.addEventListener('change', () => {
-                if (this.tpmoCheckbox.checked) {
-                    this.chatInput.disabled = false;
-                    this.chatSend.disabled = false;
-                    this.chatInput.placeholder = 'Ask me anything about Mythara...';
-                    this.chatInput.focus();
-                } else {
-                    this.chatInput.disabled = true;
-                    this.chatSend.disabled = true;
-                    this.chatInput.placeholder = 'Please check the box below to start chatting...';
-                }
             });
         }
         
