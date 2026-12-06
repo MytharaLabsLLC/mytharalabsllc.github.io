@@ -413,7 +413,7 @@ class MytharaWidget {
         // Pilot (also catches the "Self-Guided pilot" quick reply, which
         // previously matched no bucket and fell through to "not sure")
         if (lowerInput.includes('pilot')) {
-            return "The Self-Guided Pilot is the entry point: 90 days of SoulCradle judging your own agent actions before they run, $5,000 one time, and the fee is credited in full toward the first annual license if you convert. The license year starts the day the pilot ends, so conversion gives you a full 12 months, the pilot does not eat into it. Delivery begins within 5 business days of the fee, support is by email, and the sealed record stays in your building. The Buy button is in the Products section of this page, or email info@mytharalabs.com with questions first.";
+            return "The Self-Guided Pilot is the entry point: 90 days of SoulCradle judging your own agent actions before they run, $5,000 one time, and the fee is credited in full toward the first annual license if you convert. The license year starts the day the pilot ends, so conversion gives you a full 12 months, the pilot does not eat into it. And on the quarterly math, the annual rate pro-rates to $6,000 a quarter, so the pilot quarter is priced $1,000 under that rate and still credits in full. Delivery begins within 5 business days of the fee, support is by email, and the sealed record stays in your building. The Buy button is in the Products section of this page, or email info@mytharalabs.com with questions first.";
         }
 
         // Pricing / Cost
