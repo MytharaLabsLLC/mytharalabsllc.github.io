@@ -418,7 +418,7 @@ class MytharaWidget {
 
         // Pricing / Cost
         if (lowerInput.includes('pricing') || lowerInput.includes('cost') || lowerInput.includes('price') || lowerInput.includes('how much')) {
-            return "SoulCradle starts with a 90-day pilot at $5,000, self-guided, and the pilot fee is credited in full toward the first annual license if you convert, with the license year starting the day the pilot ends, a full 12 months. After that, Commercial licensing is $24,000 per year and Enterprise starts at $75,000 per year. The five bots are one-time prices from $750 to $3,500. The Witness Gate is free and open source. Which would you like to hear more about?";
+            return "SoulCradle is priced by what she can do on your platform, and the pilot is how we find out. Where she can hold actions before they complete, that is the Control tier: Commercial is $24,000 per year, Enterprise starts at $75,000 by employee count. Where your platform only lets her observe and seal the record, that is the Record tier: Commercial is $12,000 per year, Enterprise starts at $37,500. It starts with a 90-day pilot at $5,000, credited in full toward either tier if you convert, with the license year starting the day the pilot ends, a full 12 months. The five bots are one-time prices from $750 to $3,500. The Witness Gate is free and open source. Which would you like to hear more about?";
         }
 
         // Frameworks / Compliance
