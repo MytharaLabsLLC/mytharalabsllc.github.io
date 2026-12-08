@@ -39,7 +39,11 @@
   button:hover, button:active { background:rgba(30,58,110,.95); }
   button small { display:block; font-weight:400; font-size:10.5px; color:#a9bede; }
   button.wide { border-color:rgba(201,214,238,.8); }
-  #hint { position:fixed; z-index:5; right:14px; bottom:76px; font-size:11.5px; color:#7e93b8; text-align:right; }
+  #hint { position:fixed; z-index:5; right:14px; bottom:76px; font-size:11.5px; color:#7e93b8; text-align:right; padding-right:30px; }
+  .closeBtn { position:absolute; top:6px; right:6px; width:24px; height:24px; padding:0; border-radius:50%;
+    font-size:15px; line-height:1; font-weight:400; display:flex; align-items:center; justify-content:center; }
+  #title, #info, #controls { padding-right:38px; }
+  #btnPanels { position:fixed; z-index:6; right:14px; bottom:14px; display:none; }
   @media (max-width:640px){ #hint{ display:none; } #info{ bottom:132px; } }
 @media (max-width: 680px) {
   #title { top: 10px; left: 10px; right: 10px; padding: 9px 13px; }
@@ -62,29 +66,35 @@
 <div id="scene"></div>
 
 <div class="panel" id="title">
+  <button class="closeBtn" data-close="title" aria-label="Close description">&times;</button>
   <h1>MYTHARA · THE WHOLE SYSTEM</h1>
   <p>One business, built in modules. Compliance is the foundation. SoulCradle, the court at the center, judges every consequential action and seals the verdict. SERE guards the walls. The bots dock outside and answer to the court. Tap any module to inspect it.</p>
 </div>
 
 <div class="panel" id="verdict">
+  <button class="closeBtn" data-close="verdict" aria-label="Close verdict panel">&times;</button>
   <div class="label">LAST VERDICT</div>
   <div class="value" id="verdictValue" style="color:#a9c3ea;">WAITING</div>
   <div class="action" id="verdictAction">no action proposed yet</div>
 </div>
 
 <div class="panel" id="info">
+  <button class="closeBtn" data-close="info" aria-label="Close module description">&times;</button>
   <div class="name" id="infoName">The Whole Machine</div>
   <div class="domain" id="infoDomain">Every module is real, separate, and connected by design. Live modules glow silver-blue. The dark blocks are future projects, held back on purpose, and tapping them says why.</div>
 </div>
 
-<div id="hint">drag · orbit<br>scroll · zoom<br>tap a module · inspect it</div>
+<div id="hint"><button class="closeBtn" data-close="hint" aria-label="Close hints">&times;</button>drag · orbit<br>scroll · zoom<br>tap a module · inspect it</div>
 
 <div class="panel" id="controls">
+  <button class="closeBtn" data-close="controls" aria-label="Close commands">&times;</button>
   <button id="btnClear">Clean refund<small>from QuickFix dock</small></button>
   <button id="btnHeld">Refund, no consent<small>from Email Bot dock</small></button>
   <button id="btnBlocked">Deceptive charge<small>from Sales Trainer dock</small></button>
   <button id="btnExplode" class="wide">Explode view<small>pull the machine apart</small></button>
 </div>
+
+<button id="btnPanels">Show panels</button>
 
 <script type="importmap">
 { "imports": {
@@ -538,6 +548,22 @@ const btnExplode = document.getElementById('btnExplode');
 btnExplode.addEventListener('click', () => {
   explodeTarget = explodeTarget ? 0 : 1;
   btnExplode.firstChild.textContent = explodeTarget ? 'Assemble ' : 'Explode view';
+});
+
+// ---------- panel close / restore ----------
+const panelIds = ['title', 'verdict', 'info', 'controls', 'hint'];
+const btnPanels = document.getElementById('btnPanels');
+function refreshPanelsBtn() {
+  btnPanels.style.display = panelIds.some(id => document.getElementById(id).style.display === 'none') ? 'block' : 'none';
+}
+document.querySelectorAll('.closeBtn').forEach(b => b.addEventListener('click', (e) => {
+  e.stopPropagation();
+  document.getElementById(b.dataset.close).style.display = 'none';
+  refreshPanelsBtn();
+}));
+btnPanels.addEventListener('click', () => {
+  panelIds.forEach(id => { document.getElementById(id).style.display = ''; });
+  refreshPanelsBtn();
 });
 
 // ---------- tap to inspect ----------
