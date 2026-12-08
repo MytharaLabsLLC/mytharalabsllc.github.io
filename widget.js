@@ -405,15 +405,10 @@ class MytharaWidget {
         const lowerInput = message.toLowerCase();
         this.conversationStage = Math.min(this.conversationStage + 1, 4);
 
-        // What is Mythara / SoulCradle
-        if (lowerInput.includes('what is') || lowerInput.includes('mythara') || lowerInput.includes('soulcradle') || lowerInput.includes('soul cradle') || lowerInput.includes('governance')) {
-            return "Mythara Labs LLC is a Denver software company built around one governance core: SoulCradle. SoulCradle checks every action an AI agent proposes before it runs, against compliance rules with a benevolence engine woven through them, and seals every judgment in a tamper-evident record that stays in your own environment. Regulated teams license SoulCradle itself. Our other products, a training simulation, readiness assessments, and a shelf of working bots, are built on the same core. Want the pricing, or the free Witness Gate first?";
-        }
-
         // Pilot (also catches the "Self-Guided pilot" quick reply, which
         // previously matched no bucket and fell through to "not sure")
         if (lowerInput.includes('pilot')) {
-            return "The Self-Guided Pilot is the entry point: 90 days of SoulCradle judging your own agent actions before they run, $5,000 one time, and the fee is credited in full toward the first annual license if you convert. The license year starts the day the pilot ends, so conversion gives you a full 12 months, the pilot does not eat into it. And on the quarterly math, the annual rate pro-rates to $6,000 a quarter, so the pilot quarter is priced $1,000 under that rate and still credits in full. Delivery begins within 5 business days of the fee, support is by email, and the sealed record stays in your building. The Buy button is in the Products section of this page, or email info@mytharalabs.com with questions first.";
+            return "The Self-Guided Pilot is the entry point: 90 days of SoulCradle judging your own agent actions before they run, $5,000 one time, and the fee is credited in full toward the first annual license if you convert. The license year starts the day the pilot ends, so conversion gives you a full 12 months, the pilot does not eat into it. And on the quarterly math, the annual rate pro-rates to $6,000 a quarter, so the pilot quarter is priced $1,000 under that rate and still credits in full. Delivery begins within 5 business days of the fee, support is by email, and the sealed record stays in your building. The Buy button is in the SoulCradle section on the home page, or email info@mytharalabs.com with questions first.";
         }
 
         // Pricing / Cost
@@ -509,6 +504,13 @@ class MytharaWidget {
         // On-premise / air-gapped
         if (lowerInput.includes('on-premise') || lowerInput.includes('on premise') || lowerInput.includes('air-gapped') || lowerInput.includes('air gapped') || lowerInput.includes('government')) {
             return "Yes. SoulCradle is delivered software and can run in your cloud, on your servers, or air-gapped. The judgment record is generated and kept in your environment either way. Email info@mytharalabs.com for deployment details.";
+        }
+
+        // What is Mythara / SoulCradle (generic: checked after every topic
+        // branch, so a question that names the product AND a topic, like
+        // "What does SoulCradle cost?", gets the topic answer, not this one)
+        if (lowerInput.includes('what is') || lowerInput.includes('mythara') || lowerInput.includes('soulcradle') || lowerInput.includes('soul cradle') || lowerInput.includes('governance')) {
+            return "Mythara Labs LLC is a Denver software company built around one governance core: SoulCradle. SoulCradle checks every action an AI agent proposes before it runs, against compliance rules with a benevolence engine woven through them, and seals every judgment in a tamper-evident record that stays in your own environment. Regulated teams license SoulCradle itself. Our other products, a training simulation, readiness assessments, and a shelf of working bots, are built on the same core. Want the pricing, or the free Witness Gate first?";
         }
 
         // Email address given: this chat cannot take it anywhere
