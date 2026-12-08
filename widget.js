@@ -488,7 +488,7 @@ class MytharaWidget {
 
         // Bots
         if (lowerInput.includes('bot') || lowerInput.includes('suite') || lowerInput.includes('buy')) {
-            return "The bots are working products that run locally on your own machine, each with its own local database, tested end to end before listing. There are five: QuickFix at $750, A.D.A.P.T. at $1,500, SERE Legacy and A.M.I.R. at $2,500, and SERE Desktop at $3,500, each a one-time price. Delivery is automatic after checkout. The full shelf is in the Bots section of this page.";
+            return "The bots are working products that run locally on your own machine, each with its own local database, tested end to end before listing. There are five: QuickFix at $750, A.D.A.P.T. at $1,500, SERE Legacy and A.M.I.R. at $2,500, and SERE Desktop at $3,500, each a one-time price. Delivery is automatic after checkout. The full shelf is on the Products page of this site, at mytharalabs.com/products.html.";
         }
 
         // Witness Gate
@@ -498,7 +498,7 @@ class MytharaWidget {
 
         // Startup / small teams
         if (lowerInput.includes('startup') || lowerInput.includes('small') || lowerInput.includes('seed') || lowerInput.includes('nonprofit')) {
-            return "There are no separate startup or nonprofit tiers. The honest entry points are the Witness Gate, which is free, a single bot from $750, or the Self-Guided pilot at $5,000 for 90 days on your own agent actions. Prices are the same for everyone and they are all on this page.";
+            return "There are no separate startup or nonprofit tiers. The honest entry points are the Witness Gate, which is free, a single bot from $750, or the Self-Guided pilot at $5,000 for 90 days on your own agent actions. Prices are the same for everyone; SoulCradle pricing is on this page and the bots are on the Products page.";
         }
 
         // Enterprise
